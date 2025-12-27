@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inglés Laboral</title>
+
+  <!-- 1) Pega/Deja TODO este bloque <style> en el <head> -->
+  <style>
+    :root{
+      --bg1:#0b1b33;
+      --bg2:#0b203d;
+      --glass: rgba(255,255,255,.06);
+      --glass2: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+
+      --blue1:#2d72ff;
+      --blue2:#1e56d9;
+
+      --teal1:#2bb7a8;
+      --teal2:#1e8f86;
+
+      --shadow: 0 18px 45px rgba(0,0,0,.45);
+      --shadow2: 0 10px 25px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    /* Fondo como la foto */
+    body{
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding: 28px 14px;
+      background:
+        radial-gradient(1200px 900px at 50% 20%, rgba(255,255,255,.06), transparent 55%),
+        radial-gradient(900px 700px at 15% 90%, rgba(255,255,255,.05), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+    }
+
+    /* Simula pantalla móvil centrada */
+    .phone{
+      width: 390px;
+      max-width: 96vw;
+      min-height: 720px;
+      padding: 26px 18px;
+      border-radius: 34px;
+    }
+
+    /* Tarjeta glass */
+    .card{
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 26px 26px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.05));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Chip (Random) */
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.75);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .2px;
+      margin-bottom: 14px;
+    }
+
+    .en{
+      font-size: 32px;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin: 2px 0 10px;
+    }
+
+    .es{
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Botones */
+    .btnRow{
+      display:flex;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .btn{
+      flex:1;
+      height: 48px;
+      border: 0;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      color: rgba(255,255,255,.95);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      cursor:pointer;
+      box-shadow: var(--shadow2);
+      transition: transform .08s ease, filter .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); filter:brightness(.98); }
+
+    .btnSpeak{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.10)), linear-gradient(180deg, var(--blue1), var(--blue2));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .btnPractice{
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(0,0,0,.10)), linear-gradient(180deg, var(--teal1), var(--teal2));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+
+    .ico{
+      width: 18px;
+      height: 18px;
+      display:inline-block;
+    }
+
+    /* Espacio vacío debajo como la foto */
+    .spacer{
+      height: 460px;
+    }
+
+    /* Responsive */
+    @media (max-width: 420px){
+      .phone{ min-height: 680px; }
+      .en{ font-size: 28px; }
+    }
+   .topRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.selCat{
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.90);
+  font-weight: 700;
+  outline: none;
+}
+
+.selCat option{
+  color: #111; /* para que se lean en el menú */
+}
+  /* ⭐ BOTÓN FAVORITO (ESTRELLA) */
+.btnFav{
+  width: 58px;
+  min-width: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  border-radius: 16px;
+
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: rgba(255,255,255,.6);
+
+  cursor: pointer;
+  transition: all .15s ease;
+}
+/* ⭐ FAVORITO ACTIVO — AMARILLO FUERTE (override total) */
+.btn.btnFav.isFav{
+  background: #FFD700 !important;
+  color: #111 !important;
+  border: 2px solid #FFD700 !important;
+
+  /* que “brille” de verdad */
+  box-shadow:
+    0 0 0 3px rgba(255,215,0,.55) inset,
+    0 0 18px rgba(255,215,0,.85),
+    0 0 40px rgba(255,215,0,.60) !important;
+
+  text-shadow: 0 0 10px rgba(255,215,0,.85) !important;
+  filter: brightness(1.15) saturate(1.3) !important;
+}
+
+/* opcional: cuando pasas el mouse */
+.btn.btnFav.isFav:hover{
+  filter: brightness(1.25) saturate(1.4) !important;
+}
+/* ===== BUSCADOR INTELIGENTE ===== */
+.searchWrap{
+  margin-top: 14px;
+  position: relative;
+}
+
+.searchBox{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.95);
+  outline: none;
+}
+
+.searchBox::placeholder{
+  color: rgba(255,255,255,.55);
+}
+
+.searchResults{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  background: rgba(12, 18, 32, .92);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  overflow: hidden;
+  display: none;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+
+.searchResults.show{ display:block; }
+
+.searchItem{
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.searchItem:last-child{ border-bottom: 0; }
+
+.searchItem:hover{
+  background: rgba(255,255,255,.08);
+}
+
+.searchItem .en{
+  font-weight: 700;
+  color: rgba(255,255,255,.95);
+}
+
+.searchItem .es{
+  margin-top: 3px;
+  font-size: 13px;
+  color: rgba(255,255,255,.75);
+}
+ /* ===== Modal bonito Practice ===== */
+.modal{
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0,0,0,.35);
+  z-index: 9999;
+}
+.modal.show{ display:flex; }
+
+.modalCard{
+  width: min(360px, 92vw);
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(0,0,0,.35);
+  color: rgba(255,255,255,.92);
+  padding: 14px 14px 12px;
+}
+
+.modalTop{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.modalTitle{
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+.modalClose{
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.85);
+  cursor:pointer;
+}
+
+.modalBody{ display:flex; flex-direction:column; gap: 10px; }
+.modalLine{ display:flex; flex-direction:column; gap: 4px; }
+.modalLabel{ font-size: 12px; opacity:.75; }
+.modalValue{ font-size: 14px; line-height: 1.25; }
+.modalValue.muted{ opacity:.70; }
+
+.modalHint{
+  font-size: 12px;
+  opacity: .75;
+  padding-top: 2px;
+}
+
+.modalActions{
+  display:flex;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: flex-end;
+}
+.modalBtn{
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.9);
+  cursor: pointer;
+}
+.modalBtn.primary{
+  background: rgba(59, 130, 246, .85);
+  border-color: rgba(59, 130, 246, .90);
+}
+
+</style>
+</head>
+
+<body>
+  <!-- 2) Este bloque es el HTML del diseño -->
+  <main class="phone">
+    <section class="card">
+     <div class="topRow">
+   <button class="chip" id="btnPrev" type="button">⬅️ Anterior</button>
+   <button class="chip" id="btnNext" type="button">Siguiente ➡️</button>
+
+  <select id="selCat" class="selCat">
+    <option value="All">Todas</option>
+    <option value="FAVS">⭐Favoritos</option>
+    <option value="General">🌎General</option>
+    <option value="Warehouse">📦Warehouse</option>
+    <option value="Driving">🚛Driving</option>
+    <option value="Restaurant">🍽️Restaurant</option>
+    <option value="Cleaning">🧽Cleaning</option>
+    <option value="Construction">🧱Construction</option>
+  </select>
+</div>
+<!-- BUSCADOR INTELIGENTE -->
+<div class="searchWrap">
+  <input id="searchBox" class="searchBox" type="text"
+         placeholder="Buscar frase (EN/ES)…"
+         autocomplete="off" />
+  <div id="searchResults" class="searchResults"></div>
+</div>
+      <div class="en" id="txtEn">Can you speak<br/>more clearly?</div>
+     <p class="es" id="txtEs">¿Puedes hablar más claro?</p>
+
+      <div class="btnRow">
+        <button class="btn btnSpeak" id="btnSpeak" type="button">
+          <!-- icono speaker -->
+          <svg class="ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 5L6.5 9H3v6h3.5L11 19V5z" fill="rgba(255,255,255,.95)"/>
+            <path d="M14.5 8.5c1.2 1 1.2 6 0 7" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17.5 6.5c2.3 2 2.3 9 0 11" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Speak
+        </button>
+
+        <button class="btn btnPractice" id="btnPractice" type="button">
+          <!-- icono mic -->
+          <svg class="ico" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 14a3 3 0 0 0 3-3V7a3 3 0 1 0-6 0v4a3 3 0 0 0 3 3z" fill="rgba(255,255,255,.95)"/>
+            <path d="M7 11a5 5 0 0 0 10 0" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 16v3" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 19h6" stroke="rgba(255,255,255,.9)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Practice
+        </button>
+     
+        <button class="btn btnFav" id="btnFav" type="button">☆</button>
+ </div>
+    </section>
+
+    <div class="spacer"></div>
+  </main>
+ <!-- ✅ Modal Practice (bonito) -->
+<div id="practiceModal" class="modal" aria-hidden="true">
+  <div class="modalCard">
+    <div class="modalTop">
+      <div class="modalTitle">🎤 Practice</div>
+      <button id="modalClose" class="modalClose" type="button">✕</button>
+    </div>
+
+    <div class="modalBody">
+      <div class="modalLine">
+        <div class="modalLabel">Frase:</div>
+        <div id="modalPhrase" class="modalValue"></div>
+      </div>
+
+      <div class="modalLine">
+        <div class="modalLabel">Tu voz:</div>
+        <div id="modalHeard" class="modalValue muted">Escuchando…</div>
+      </div>
+
+      <div id="modalHint" class="modalHint">Habla claro y completo. (solo EN)</div>
+    </div>
+
+    <div class="modalActions">
+      <button id="modalRetry" class="modalBtn" type="button">Reintentar</button>
+      <button id="modalOk" class="modalBtn primary" type="button">OK</button>
+    </div>
+  </div>
+</div>
+
+  <!-- 3) Este bloque <script> va al final (antes de </body>) -->
+  <script>
+    // ====== DATOS DE PRUEBA (cambia esto luego por tus PHRASES reales) ======
+    const PHRASES =  [
+ { cat:"General", es:"¿Puedes hablar un poco más claro?", en:"Can you speak a little more clearly?" },
+{ cat:"General",  es:"¿Puedes decirlo de otra manera?", en:"Can you say it another way?" },
+{ cat:"General",  es:"No escuché bien.", en:"I didn’t hear well." },
+{ cat:"General",  es:"¿Me puedes mostrar?", en:"Can you show me?" },
+{ cat:"General",  es:"Prefiero que me lo expliquen.", en:"I prefer it explained to me." },
+{ cat:"General",  es:"Entiendo un poco.", en:"I understand a little." },
+{ cat:"General",  es:"Ahora sí entiendo.", en:"Now I understand." },
+{ cat:"General", es:"No estoy seguro todavía.", en:"I’m still not sure." },
+{ cat:"General",  es:"Déjame verificar.", en:"Let me check." },
+{ cat:"General",  es:"Dame un segundo.", en:"Give me a second." },
+{ cat:"General",  es:"Eso tiene sentido.", en:"That makes sense." },
+{ cat:"General",  es:"Eso no tiene sentido.", en:"That doesn’t make sense." },
+{ cat:"General", es:"Creo que sí.", en:"I think so." },
+{ cat:"General",  es:"Creo que no.", en:"I don’t think so." },
+{ cat:"General",  es:"Puede ser.", en:"It could be." },
+{ cat:"General",  es:"Tal vez más tarde.", en:"Maybe later." },
+{ cat:"General",  es:"Ahora no es buen momento.", en:"Now is not a good time." },
+{ cat:"General",  es:"Hablemos después.", en:"Let’s talk later." },
+{ cat:"General",  es:"Estoy de acuerdo contigo.", en:"I agree with you." },
+{ cat:"General",  es:"No estoy de acuerdo.", en:"I don’t agree." },
+{ cat:"General",  es:"Eso está bien para mí.", en:"That’s fine with me." },
+{ cat:"General",  es:"Eso no funciona para mí.", en:"That doesn’t work for me." },
+{ cat:"General",  es:"Prefiero hacerlo así.", en:"I prefer to do it this way." },
+{ cat:"General",  es:"Prefiero hacerlo después.", en:"I prefer to do it later." },
+{ cat:"General",  es:"Vamos paso a paso.", en:"Let’s go step by step." },
+{ cat:"General",  es:"Hazlo con calma.", en:"Take it easy." },
+{ cat:"General",  es:"No hay prisa.", en:"There’s no rush." },
+{ cat:"General",  es:"Tenemos que apurarnos.", en:"We need to hurry up." },
+{ cat:"General",  es:"Eso depende.", en:"That depends." },
+{ cat:"General",  es:"Vamos a ver.", en:"Let’s see." },
+{ cat:"General",  es:"Voy a intentarlo.", en:"I’ll try." },
+{ cat:"General",  es:"Lo intentaré de nuevo.", en:"I’ll try again." },
+{ cat:"General",  es:"No puedo hacerlo ahora.", en:"I can’t do it right now." },
+{ cat:"General",  es:"Puedo hacerlo después.", en:"I can do it later." },
+{ cat:"General",  es:"Necesito más información.", en:"I need more information." },
+{ cat:"General",  es:"Necesito pensarlo.", en:"I need to think about it." },
+{ cat:"General",  es:"Déjame saber.", en:"Let me know." },
+{ cat:"General",  es:"Avísame cuando esté listo.", en:"Let me know when it’s ready." },
+{ cat:"General",  es:"Te aviso.", en:"I’ll let you know." },
+{ cat:"General",  es:"Eso ayuda mucho.", en:"That helps a lot." },
+{ cat:"General",  es:"Gracias por tu ayuda.", en:"Thanks for your help." },
+{ cat:"General",  es:"Lo agradezco.", en:"I appreciate it." },
+{ cat:"General",  es:"Disculpa la molestia.", en:"Sorry for the inconvenience." },
+{ cat:"General",  es:"Fue mi error.", en:"That was my mistake." },
+{ cat:"General",  es:"No fue mi intención.", en:"That wasn’t my intention." },
+{ cat:"General",  es:"Todo está bajo control.", en:"Everything is under control." },
+{ cat:"General",  es:"Todo está bien ahora.", en:"Everything is fine now." },
+ {cat:"General", es:"¿Puedes repetir más despacio?", en:"Can you repeat that slower?"},
+ {cat:"General", es:"¿Puedes ayudarme un momento?", en:"Can you help me for a moment?"},
+{cat:"General", es:"No entiendo.", en:"I don’t understand."},
+{cat:"General", es:"¿Puedes repetir eso, por favor?", en:"Can you repeat that, please?"},
+{cat:"General", es:"¿Puedes hablar más despacio?", en:"Can you speak more slowly?"},
+{cat:"General", es:"Un momento, por favor.", en:"One moment, please."},
+{cat:"General", es:"Déjame verificar.", en:"Let me check."},
+{cat:"General", es:"Ahora mismo vuelvo.", en:"I’ll be right back."},
+{cat:"General", es:"¿Dónde está eso?", en:"Where is that?"},
+{cat:"General", es:"No estoy seguro.", en:"I’m not sure."},
+{cat:"General", es:"Creo que sí.", en:"I think so."},
+{cat:"General", es:"Creo que no.", en:"I don’t think so."},
+{cat:"General", es:"Eso está bien.", en:"That’s fine."},
+{cat:"General", es:"Eso no está bien.", en:"That’s not okay."},
+{cat:"General", es:"¿Está listo?", en:"Is it ready?"},
+{cat:"General", es:"Todavía no.", en:"Not yet."},
+{cat:"General", es:"Ya terminé.", en:"I’m done."},
+{cat:"General", es:"Necesito más tiempo.", en:"I need more time."},
+{cat:"General", es:"Voy a intentarlo.", en:"I’ll try."},
+{cat:"General", es:"No hay problema.", en:"No problem."},
+{cat:"General", es:"Gracias por la ayuda.", en:"Thanks for the help."},
+{cat:"General", es:"De nada.", en:"You’re welcome."},
+{cat:"General", es:"Disculpa.", en:"Excuse me."},
+{cat:"General", es:"Lo siento.", en:"I’m sorry."},
+{cat:"General", es:"Fue un error.", en:"It was a mistake."},
+{cat:"General", es:"Vamos a hacerlo así.", en:"Let’s do it this way."},
+{cat:"General", es:"¿Qué sigue?", en:"What’s next?"},
+{cat:"General", es:"Eso es todo.", en:"That’s all."},
+{cat:"General", es:"¿Está bien así?", en:"Is this okay?"},
+{cat:"General", es:"Avísame cuando esté listo.", en:"Let me know when it’s ready."},
+{cat:"General", es:"Buen trabajo.", en:"Good job."},
+{cat:"General", es:"Nos vemos luego.", en:"See you later."},
+{cat:"General", es:"Hasta mañana.", en:"See you tomorrow."},
+{cat:"General", es:"Todo está listo.", en:"Everything is ready."},
+{cat:"General", es:"Voy en camino.", en:"I’m on my way."},
+{cat:"General", es:"Necesito confirmar algo.", en:"I need to confirm something."},
+{cat:"General", es:"Eso tiene sentido.", en:"That makes sense."},
+{cat:"General", es:"No tengo acceso.", en:"I don’t have access."},
+{cat:"General", es:"¿Puedes esperar un poco?", en:"Can you wait a bit?"},
+{cat:"General", es:"Estoy aprendiendo.", en:"I’m learning."},
+{cat:"General", es:"Todo está bien.", en:"Everything is fine."},
+{ cat:"General",  es:"Eso ya se resolvió.", en:"That’s already been resolved." },
+{ cat:"General",  es:"Todavía estamos trabajando en eso.", en:"We’re still working on that." },
+{ cat:"General",  es:"Eso tomará un poco de tiempo.", en:"That will take some time." },
+{ cat:"General",  es:"Ya casi terminamos.", en:"We’re almost finished." },
+{ cat:"General",  es:"Terminamos hoy.", en:"We finish today." },
+{ cat:"General",  es:"Mañana continuamos.", en:"We’ll continue tomorrow." },
+{ cat:"General",  es:"Hagámoslo de esta manera.", en:"Let’s do it this way." },
+{ cat:"General",  es:"Probemos algo diferente.", en:"Let’s try something different." },
+{ cat:"General",  es:"Eso fue buena idea.", en:"That was a good idea." },
+{ cat:"General",  es:"Eso no funcionó.", en:"That didn’t work." },
+{ cat:"General",  es:"Aprendimos de eso.", en:"We learned from that." },
+{ cat:"General",  es:"Seguimos adelante.", en:"Let’s move forward." },
+{ cat:"General",  es:"Buen trabajo.", en:"Good job." },
+{cat:"Warehouse", es:"La máquina no funciona.", en:"The machine is not working."},
+ {cat:"Warehouse", es:"La máquina no está funcionando.", en:"The machine is not working."},
+ {cat:"Warehouse", es:"Necesito un pallet jack.", en:"I need a pallet jack."},
+ {cat:"Warehouse", es:"Ese pallet está dañado.", en:"That pallet is damaged."},
+ {cat:"Warehouse", es:"¿Dónde va esta carga?", en:"Where does this load go?"},
+ {cat:"Warehouse", es:"El montacargas necesita batería.", en:"The forklift needs charging."},
+ {cat:"Warehouse", es:"Voy a escanear esta orden.", en:"I’m going to scan this order."},
+ {cat:"Warehouse", es:"¿Cuál es la prioridad?", en:"What’s the priority?"},
+ {cat:"Warehouse", es:"Falta mercancía.", en:"There is missing inventory."},
+ {cat:"Warehouse", es:"Este producto está incorrecto.", en:"This product is incorrect."},
+ {cat:"Warehouse", es:"Necesito ayuda aquí.", en:"I need help here."},
+ {cat:"Warehouse", es:"Este código no escanea.", en:"This barcode does not scan."},
+ {cat:"Warehouse", es:"La orden no coincide.", en:"The order does not match."},
+ {cat:"Warehouse", es:"Está pesado.", en:"It is heavy."},
+ {cat:"Warehouse", es:"Necesito guantes.", en:"I need gloves."},
+ {cat:"Warehouse", es:"Necesito un supervisor.", en:"I need a supervisor."},
+ {cat:"Warehouse", es:"Este pallet está incompleto.", en:"This pallet is incomplete."},
+ {cat:"Warehouse", es:"¿Dónde está el montacargas?", en:"Where is the forklift?"},
+ {cat:"Warehouse", es:"La etiqueta está mal.", en:"The label is wrong."},
+ {cat:"Warehouse", es:"Hay un derrame en el piso.", en:"There is a spill on the floor."},
+ {cat:"Warehouse", es:"Esto no es seguro.", en:"This is not safe."},
+ {cat:"Warehouse", es:"Voy a mover este pallet.", en:"I’m going to move this pallet."},
+ {cat:"Warehouse", es:"Este producto está roto.", en:"This product is broken."},
+ {cat:"Warehouse", es:"Necesito más cajas.", en:"I need more boxes."},
+ {cat:"Warehouse", es:"¿Dónde está esta ubicación?", en:"Where is this location?"},
+ {cat:"Warehouse", es:"El sistema está lento.", en:"The system is slow."},
+ {cat:"Warehouse", es:"Voy a hacer inventario.", en:"I’m going to do inventory."},
+ {cat:"Warehouse", es:"Esto va para shipping.", en:"This goes to shipping."},
+ {cat:"Warehouse", es:"Esto va para receiving.", en:"This goes to receiving."},
+ {cat:"Warehouse", es:"La orden ya está lista.", en:"The order is ready."},
+ {cat:"Warehouse", es:"Falta una caja.", en:"One box is missing."},
+ {cat:"Warehouse", es:"Necesito cinta.", en:"I need tape."},
+ {cat:"Warehouse", es:"Necesito un cutter.", en:"I need a box cutter."},
+ {cat:"Warehouse", es:"Este pallet es muy alto.", en:"This pallet is too tall."},
+ {cat:"Warehouse", es:"No cabe aquí.", en:"It does not fit here."},
+ {cat:"Warehouse", es:"Voy al break.", en:"I’m going to break."},
+ {cat:"Warehouse", es:"Ya terminé esta orden.", en:"I finished this order."},
+ {cat:"Warehouse", es:"¿Quién está a cargo?", en:"Who is in charge?"},
+ {cat:"Warehouse", es:"Necesito aprobación.", en:"I need approval."},
+ {cat:"Warehouse", es:"Esto es urgente.", en:"This is urgent."},
+ {cat:"Warehouse", es:"Voy a reportar esto.", en:"I’m going to report this."},
+{ cat:"Warehouse",  es:"¿Dónde dejo esta caja?", en:"Where do I leave this box?" },
+{ cat:"Warehouse",  es:"Esta orden es urgente.", en:"This order is urgent." },
+{ cat:"Warehouse", es:"El código no escanea.", en:"The code does not scan." },
+{ cat:"Warehouse",  es:"Voy a reportar este problema.", en:"I’m going to report this issue." },
+{ cat:"Warehouse",  es:"Necesito confirmar esta orden.", en:"I need to confirm this order." },
+{ cat:"Warehouse",  es:"Esta ubicación está incorrecta.", en:"This location is incorrect." },
+{ cat:"Warehouse",  es:"La etiqueta está equivocada.", en:"The label is wrong." },
+{ cat:"Warehouse",  es:"Este producto no pertenece aquí.", en:"This product does not belong here." },
+{ cat:"Warehouse",  es:"Voy a revisar el sistema.", en:"I’m going to check the system." },
+{ cat:"Warehouse",  es:"El sistema está lento.", en:"The system is slow." },
+{ cat:"Warehouse",  es:"Necesito autorización.", en:"I need authorization." },
+{ cat:"Warehouse",  es:"Este pedido está incompleto.", en:"This order is incomplete." },
+{ cat:"Warehouse",  es:"Este pedido está completo.", en:"This order is complete." },
+{ cat:"Warehouse",  es:"Hay un error en el pedido.", en:"There is an error in the order." },
+{ cat:"Warehouse",  es:"Voy a corregirlo.", en:"I will fix it." },
+{ cat:"Warehouse",  es:"Necesito confirmar la cantidad.", en:"I need to confirm the quantity." },
+{ cat:"Warehouse",  es:"La cantidad no es correcta.", en:"The quantity is not correct." },
+{ cat:"Warehouse",  es:"Este artículo está faltando.", en:"This item is missing." },
+{ cat:"Warehouse",  es:"Este artículo está duplicado.", en:"This item is duplicated." },
+{ cat:"Warehouse",  es:"Voy a mover esto ahora.", en:"I’m going to move this now." },
+{ cat:"Warehouse",  es:"Necesito espacio aquí.", en:"I need space here." },
+{ cat:"Warehouse",  es:"Esta área está llena.", en:"This area is full." },
+{ cat:"Warehouse",  es:"Esta área está vacía.", en:"This area is empty." },
+{ cat:"Warehouse",  es:"Hay que limpiar esta zona.", en:"This area needs to be cleaned." },
+{ cat:"Warehouse",  es:"Hay un derrame aquí.", en:"There is a spill here." },
+{ cat:"Warehouse",  es:"Eso no es seguro.", en:"That is not safe." },
+{ cat:"Warehouse",  es:"Necesito equipo de seguridad.", en:"I need safety equipment." },
+{ cat:"Warehouse",  es:"Faltan guantes.", en:"Gloves are missing." },
+{ cat:"Warehouse", es:"Necesito un casco.", en:"I need a helmet." },
+{ cat:"Warehouse",  es:"Necesito un chaleco.", en:"I need a vest." },
+{ cat:"Warehouse",  es:"Voy a tomar mi descanso.", en:"I’m going to take my break." },
+{ cat:"Warehouse",  es:"Ya terminé mi descanso.", en:"I finished my break." },
+{ cat:"Warehouse",  es:"¿Cuánto tiempo falta?", en:"How much time is left?" },
+{ cat:"Warehouse",  es:"¿A qué hora salimos?", en:"What time do we leave?" },
+{ cat:"Warehouse",  es:"¿Hay horas extra hoy?", en:"Is there overtime today?" },
+{ cat:"Warehouse",  es:"Voy a quedarme más tiempo.", en:"I’m staying longer." },
+{ cat:"Warehouse",  es:"Necesito irme temprano.", en:"I need to leave early." },
+{ cat:"Warehouse",  es:"Estoy cansado.", en:"I’m tired." },
+{ cat:"Warehouse",  es:"Necesito agua.", en:"I need water." },
+{ cat:"Warehouse",  es:"Necesito ayuda con esto.", en:"I need help with this." },
+{ cat:"Warehouse",  es:"Este paquete es pesado.", en:"This package is heavy." },
+{ cat:"Warehouse",  es:"Este paquete es frágil.", en:"This package is fragile." },
+{ cat:"Warehouse",  es:"Cuidado con eso.", en:"Be careful with that." },
+{ cat:"Warehouse",  es:"No lo muevas todavía.", en:"Do not move it yet." },
+{ cat:"Warehouse",  es:"Muévelo con cuidado.", en:"Move it carefully." },
+{ cat:"Warehouse",  es:"Voy a escanear de nuevo.", en:"I’m going to scan again." },
+{ cat:"Warehouse",  es:"El escáner no funciona.", en:"The scanner is not working." },
+{ cat:"Warehouse",  es:"Necesito otro escáner.", en:"I need another scanner." },
+{ cat:"Warehouse", es:"Esta orden ya salió.", en:"This order already shipped." },
+{ cat:"Warehouse",  es:"Esta orden no ha salido.", en:"This order has not shipped yet." },
+{ cat:"Warehouse",  es:"¿Quién está a cargo?", en:"Who is in charge?" },
+{ cat:"Warehouse",  es:"Necesito hablar con el supervisor.", en:"I need to talk to the supervisor." },
+{ cat:"Warehouse",  es:"Voy a informar esto.", en:"I will report this." },
+{ cat:"Warehouse",  es:"Esto no estaba en la lista.", en:"This was not on the list." },
+{ cat:"Warehouse",  es:"La lista cambió.", en:"The list changed." },
+{ cat:"Warehouse",  es:"Necesito una nueva orden.", en:"I need a new order." },
+{ cat:"Warehouse",  es:"Este trabajo ya está hecho.", en:"This job is already done." },
+{ cat:"Warehouse",  es:"Esto falta por hacer.", en:"This still needs to be done." },
+{ cat:"Warehouse",  es:"Voy a esperar instrucciones.", en:"I’ll wait for instructions." },
+{ cat:"Warehouse",  es:"Todo está listo aquí.", en:"Everything is ready here." },
+ {cat:"Driving", es:"Estoy en camino.", en:"I’m on my way."},
+{cat:"Driving", es:"Hay tráfico.", en:"There is traffic."},
+{cat:"Driving", es:"Voy a llegar tarde.", en:"I’m going to be late."},
+{cat:"Driving", es:"Ya llegué al lugar.", en:"I arrived at the location."},
+{cat:"Driving", es:"No hay estacionamiento.", en:"There is no parking."},
+{cat:"Driving", es:"Estoy buscando la dirección.", en:"I’m looking for the address."},
+{cat:"Driving", es:"El GPS me mandó por otra ruta.", en:"The GPS sent me another way."},
+{cat:"Driving", es:"El cliente no responde.", en:"The customer is not responding."},
+{cat:"Driving", es:"Voy a esperar unos minutos.", en:"I will wait a few minutes."},
+{cat:"Driving", es:"Estoy afuera.", en:"I’m outside."},
+{cat:"Driving", es:"¿Dónde puedo dejar el paquete?", en:"Where can I leave the package?"},
+{cat:"Driving", es:"Necesito una firma.", en:"I need a signature."},
+{cat:"Driving", es:"El paquete es pesado.", en:"The package is heavy."},
+{cat:"Driving", es:"El paquete está dañado.", en:"The package is damaged."},
+{cat:"Driving", es:"No hay nadie en casa.", en:"No one is home."},
+{cat:"Driving", es:"Voy a intentar más tarde.", en:"I will try again later."},
+{cat:"Driving", es:"La entrega está completa.", en:"The delivery is complete."},
+{cat:"Driving", es:"No pude completar la entrega.", en:"I couldn’t complete the delivery."},
+{cat:"Driving", es:"El cliente cambió la dirección.", en:"The customer changed the address."},
+{cat:"Driving", es:"Esta no es la dirección correcta.", en:"This is not the correct address."},
+{cat:"Driving", es:"Necesito combustible.", en:"I need fuel."},
+{cat:"Driving", es:"El vehículo tiene un problema.", en:"The vehicle has an issue."},
+{cat:"Driving", es:"Voy a reportar esto.", en:"I’m going to report this."},
+{cat:"Driving", es:"Estoy atrapado en el tráfico.", en:"I’m stuck in traffic."},
+{cat:"Driving", es:"La carretera está cerrada.", en:"The road is closed."},
+{cat:"Driving", es:"Hubo un accidente.", en:"There was an accident."},
+{cat:"Driving", es:"Voy a tomar otra ruta.", en:"I’m taking another route."},
+{cat:"Driving", es:"Estoy retrasado.", en:"I’m delayed."},
+{cat:"Driving", es:"Estoy llegando ahora.", en:"I’m arriving now."},
+{cat:"Driving", es:"Gracias por esperar.", en:"Thank you for waiting."},
+{cat:"Driving", es:"¿Puedo estacionar aquí?", en:"Can I park here?"},
+{cat:"Driving", es:"Voy a tocar la puerta.", en:"I’m going to knock on the door."},
+{cat:"Driving", es:"No contestan el teléfono.", en:"They are not answering the phone."},
+{cat:"Driving", es:"El acceso está cerrado.", en:"The access is closed."},
+{cat:"Driving", es:"Necesito instrucciones.", en:"I need directions."},
+{cat:"Driving", es:"Estoy en el lugar equivocado.", en:"I’m at the wrong place."},
+{cat:"Driving", es:"La entrega requiere identificación.", en:"The delivery requires ID."},
+{cat:"Driving", es:"Voy al siguiente stop.", en:"I’m going to the next stop."},
+{cat:"Driving", es:"Terminé mi ruta.", en:"I finished my route."},
+{cat:"Driving", es:"Necesito soporte.", en:"I need support."},
+ {cat:"Driving", es:"Estoy en camino.", en:"I'm on my way."},
+  { cat:"Driving",  es:"¿Cuál es la próxima parada?", en:"What is the next stop?" },
+{ cat:"Driving",  es:"Voy en camino.", en:"I am on the way." },
+{ cat:"Driving",  es:"Ya llegué al destino.", en:"I arrived at the destination." },
+{ cat:"Driving",  es:"Estoy buscando la dirección.", en:"I am looking for the address." },
+{ cat:"Driving",  es:"No encuentro la entrada.", en:"I cannot find the entrance." },
+{ cat:"Driving",  es:"¿Esta es la dirección correcta?", en:"Is this the correct address?" },
+{ cat:"Driving",  es:"Voy a estacionarme aquí.", en:"I will park here." },
+{ cat:"Driving",  es:"No hay estacionamiento.", en:"There is no parking." },
+{ cat:"Driving",  es:"Necesito dar la vuelta.", en:"I need to turn around." },
+{ cat:"Driving",  es:"El tráfico está pesado.", en:"Traffic is heavy." },
+{ cat:"Driving",  es:"El tráfico está detenido.", en:"Traffic is stopped." },
+{ cat:"Driving",  es:"Voy con retraso.", en:"I am running late." },
+{ cat:"Driving", es:"Voy a llegar tarde.", en:"I will arrive late." },
+{ cat:"Driving",  es:"Llegaré en unos minutos.", en:"I will arrive in a few minutes." },
+{ cat:"Driving",  es:"Estoy esperando instrucciones.", en:"I am waiting for instructions." },
+{ cat:"Driving",  es:"Necesito confirmar la ruta.", en:"I need to confirm the route." },
+{ cat:"Driving",  es:"Voy a cambiar de ruta.", en:"I will change the route." },
+{ cat:"Driving",  es:"El GPS no funciona.", en:"The GPS is not working." },
+{ cat:"Driving",  es:"Voy a reiniciar el GPS.", en:"I will restart the GPS." },
+{ cat:"Driving",  es:"Hay un accidente adelante.", en:"There is an accident ahead." },
+{ cat:"Driving",  es:"La carretera está cerrada.", en:"The road is closed." },
+{ cat:"Driving",  es:"Hay una desviación.", en:"There is a detour." },
+{ cat:"Driving",  es:"Voy a tomar otra salida.", en:"I will take another exit." },
+{ cat:"Driving",  es:"Necesito cargar gasolina.", en:"I need to get gas." },
+{ cat:"Driving",  es:"Necesito cargar combustible.", en:"I need to refuel." },
+{ cat:"Driving",  es:"El tanque está casi vacío.", en:"The tank is almost empty." },
+{ cat:"Driving",  es:"Voy a parar a cargar.", en:"I will stop to refuel." },
+{ cat:"Driving",  es:"El vehículo hace un ruido extraño.", en:"The vehicle is making a strange noise." },
+{ cat:"Driving", es:"Tengo una llanta baja.", en:"I have a low tire." },
+{ cat:"Driving",  es:"Necesito revisar las llantas.", en:"I need to check the tires." },
+{ cat:"Driving",  es:"El vehículo no arranca.", en:"The vehicle will not start." },
+{ cat:"Driving", es:"La batería está descargada.", en:"The battery is dead." },
+{ cat:"Driving",  es:"Necesito asistencia en carretera.", en:"I need roadside assistance." },
+{ cat:"Driving",  es:"Voy a llamar al despacho.", en:"I will call dispatch." },
+{ cat:"Driving",  es:"Necesito reportar un problema.", en:"I need to report an issue." },
+{ cat:"Driving",  es:"El vehículo está dañado.", en:"The vehicle is damaged." },
+{ cat:"Driving",  es:"Tuve un pequeño accidente.", en:"I had a minor accident." },
+{ cat:"Driving",  es:"No hubo heridos.", en:"There were no injuries." },
+{ cat:"Driving",  es:"Estoy esperando a la policía.", en:"I am waiting for the police." },
+{ cat:"Driving",  es:"Ya hice el reporte.", en:"I already made the report." },
+{ cat:"Driving",  es:"Voy a entregar el paquete.", en:"I am going to deliver the package." },
+{ cat:"Driving",  es:"La entrega fue completada.", en:"The delivery was completed." },
+ { cat:"Driving",  es:"El cliente no estaba.", en:"The customer was not there." },
+{ cat:"Driving",  es:"Nadie respondió.", en:"No one answered." },
+{ cat:"Driving",  es:"Dejé el paquete en la puerta.", en:"I left the package at the door." },
+{ cat:"Driving",  es:"Necesito una firma.", en:"I need a signature." },
+{ cat:"Driving",  es:"El cliente pidió reprogramar.", en:"The customer asked to reschedule." },
+{ cat:"Driving",  es:"Voy a intentar más tarde.", en:"I will try again later." },
+{ cat:"Driving",  es:"Esta entrega fue cancelada.", en:"This delivery was canceled." },
+{ cat:"Driving",  es:"Voy a devolver el paquete.", en:"I will return the package." },
+{ cat:"Driving",  es:"Estoy esperando mi próxima orden.", en:"I am waiting for my next order." },
+{ cat:"Driving",  es:"Ya acepté la orden.", en:"I already accepted the order." },
+{ cat:"Driving",  es:"No puedo aceptar esta orden.", en:"I cannot accept this order." },
+{ cat:"Driving",  es:"Esta orden está muy lejos.", en:"This order is too far." },
+{ cat:"Driving",  es:"El pago no es correcto.", en:"The payment is not correct." },
+{ cat:"Driving",  es:"Voy a terminar mi turno.", en:"I am going to end my shift." },
+{ cat:"Driving",  es:"Ya terminé mi turno.", en:"I finished my shift." },
+{ cat:"Driving",  es:"Necesito descansar.", en:"I need to rest." },
+{ cat:"Driving",  es:"Voy a tomar un descanso.", en:"I am taking a break." },
+{ cat:"Driving",  es:"Buen trabajo hoy.", en:"Good job today." },
+ {cat:"Restaurant", es:"¿Qué mesa me toca?", en:"Which table is mine?"},
+{cat:"Restaurant", es:"Esta orden está lista.", en:"This order is ready."},
+{cat:"Restaurant", es:"Falta un plato.", en:"One dish is missing."},
+{cat:"Restaurant", es:"¿Alguna alergia?", en:"Any allergies?"},
+{cat:"Restaurant", es:"Voy a limpiar la mesa.", en:"I’m going to clean the table."},
+{cat:"Restaurant", es:"Necesito más platos.", en:"I need more plates."},
+{cat:"Restaurant", es:"Necesito más vasos.", en:"I need more glasses."},
+{cat:"Restaurant", es:"Esta mesa ya ordenó.", en:"This table already ordered."},
+{cat:"Restaurant", es:"La cocina está ocupada.", en:"The kitchen is busy."},
+{cat:"Restaurant", es:"La orden salió mal.", en:"The order came out wrong."},
+{cat:"Restaurant", es:"Voy a llevar la comida.", en:"I’m going to take the food."},
+{cat:"Restaurant", es:"¿Está todo bien con su comida?", en:"Is everything okay with your food?"},
+{cat:"Restaurant", es:"Necesito hablar con el manager.", en:"I need to talk to the manager."},
+{cat:"Restaurant", es:"La mesa está esperando.", en:"The table is waiting."},
+{cat:"Restaurant", es:"Voy a tomar la orden.", en:"I’m going to take the order."},
+{cat:"Restaurant", es:"La comida está tardando.", en:"The food is taking too long."},
+{cat:"Restaurant", es:"Este plato no es correcto.", en:"This dish is not correct."},
+{cat:"Restaurant", es:"¿Para aquí o para llevar?", en:"For here or to go?"},
+{cat:"Restaurant", es:"Necesito cubiertos.", en:"I need silverware."},
+{cat:"Restaurant", es:"Falta una bebida.", en:"One drink is missing."},
+{cat:"Restaurant", es:"Voy a rellenar las bebidas.", en:"I’m going to refill the drinks."},
+{cat:"Restaurant", es:"La cuenta está lista.", en:"The check is ready."},
+{cat:"Restaurant", es:"¿Desea algo más?", en:"Would you like anything else?"},
+{cat:"Restaurant", es:"Voy a traer la cuenta.", en:"I’m going to bring the check."},
+{cat:"Restaurant", es:"El cliente se está quejando.", en:"The customer is complaining."},
+{cat:"Restaurant", es:"Necesito ayuda en esta mesa.", en:"I need help at this table."},
+{cat:"Restaurant", es:"Esta mesa ya pagó.", en:"This table already paid."},
+{cat:"Restaurant", es:"Voy a cerrar esta mesa.", en:"I’m going to close this table."},
+{cat:"Restaurant", es:"La cocina cerró.", en:"The kitchen is closed."},
+{cat:"Restaurant", es:"La orden está incompleta.", en:"The order is incomplete."},
+{cat:"Restaurant", es:"¿Puede esperar un momento?", en:"Can you wait a moment?"},
+{cat:"Restaurant", es:"Voy a revisar con la cocina.", en:"I’ll check with the kitchen."},
+{cat:"Restaurant", es:"Necesito una bandeja.", en:"I need a tray."},
+{cat:"Restaurant", es:"La mesa está sucia.", en:"The table is dirty."},
+{cat:"Restaurant", es:"Voy a limpiar ahora.", en:"I’m going to clean now."},
+{cat:"Restaurant", es:"¿Tiene reserva?", en:"Do you have a reservation?"},
+{cat:"Restaurant", es:"La espera es de 10 minutos.", en:"The wait is 10 minutes."},
+{cat:"Restaurant", es:"Voy a sentarlos.", en:"I’m going to seat you."},
+{cat:"Restaurant", es:"Gracias por esperar.", en:"Thank you for waiting."},
+{cat:"Restaurant", es:"Buen provecho.", en:"Enjoy your meal."},
+{cat:"Restaurant", es:"La orden está lista.", en:"The order is ready."},
+{ cat:"Restaurant",  es:"¿Qué mesa me toca hoy?", en:"Which table am I assigned to today?" },
+{ cat:"Restaurant",  es:"Esta mesa ya ordenó.", en:"This table already ordered." },
+{ cat:"Restaurant",  es:"Esta mesa está esperando.", en:"This table is waiting." },
+{ cat:"Restaurant",  es:"Voy a tomar la orden.", en:"I’m going to take the order." },
+{ cat:"Restaurant",  es:"La orden está lista.", en:"The order is ready." },
+{ cat:"Restaurant",  es:"La orden salió tarde.", en:"The order came out late." },
+{ cat:"Restaurant",  es:"Hay un error en la orden.", en:"There is a mistake in the order." },
+{ cat:"Restaurant",  es:"Necesito rehacer este plato.", en:"I need to remake this dish." },
+{ cat:"Restaurant",  es:"Este plato no es el correcto.", en:"This dish is not correct." },
+{ cat:"Restaurant",  es:"Falta un acompañamiento.", en:"A side dish is missing." },
+{ cat:"Restaurant",  es:"¿Está lista la comida?", en:"Is the food ready?" },
+{ cat:"Restaurant",  es:"¿Cuánto falta para esa orden?", en:"How long for that order?" },
+{ cat:"Restaurant",  es:"Esta orden es para llevar.", en:"This order is to go." },
+{ cat:"Restaurant",  es:"Esta orden es para comer aquí.", en:"This order is for here." },
+{ cat:"Restaurant",  es:"La cocina está atrasada.", en:"The kitchen is backed up." },
+{ cat:"Restaurant",  es:"Estamos muy ocupados ahora.", en:"We are very busy right now." },
+{ cat:"Restaurant", es:"Necesito ayuda en la cocina.", en:"I need help in the kitchen." },
+{ cat:"Restaurant",  es:"Necesito ayuda en el piso.", en:"I need help on the floor." },
+{ cat:"Restaurant",  es:"Voy a limpiar esta mesa.", en:"I’m going to clean this table." },
+{ cat:"Restaurant",  es:"Voy a preparar esta mesa.", en:"I’m going to set this table." },
+{ cat:"Restaurant",  es:"Faltan cubiertos.", en:"We are missing utensils." },
+{ cat:"Restaurant",  es:"Faltan vasos.", en:"We are out of glasses." },
+{ cat:"Restaurant",  es:"Necesitamos más platos.", en:"We need more plates." },
+{ cat:"Restaurant",  es:"Necesito servilletas.", en:"I need napkins." },
+{ cat:"Restaurant",  es:"La máquina de hielo no funciona.", en:"The ice machine is not working." },
+{ cat:"Restaurant",  es:"La cafetera está dañada.", en:"The coffee machine is broken." },
+{ cat:"Restaurant",  es:"La freidora está apagada.", en:"The fryer is off." },
+{ cat:"Restaurant",  es:"El horno ya está caliente.", en:"The oven is already hot." },
+{ cat:"Restaurant",  es:"El refrigerador está lleno.", en:"The refrigerator is full." },
+{ cat:"Restaurant",  es:"Falta comida en la línea.", en:"We are low on food on the line." },
+{ cat:"Restaurant",  es:"Este plato lleva alergénos.", en:"This dish contains allergens." },
+{ cat:"Restaurant",  es:"El cliente pidió sin sal.", en:"The customer asked for no salt." },
+{ cat:"Restaurant",  es:"El cliente pidió sin picante.", en:"The customer asked for no spice." },
+{ cat:"Restaurant",  es:"El cliente es alérgico.", en:"The customer has an allergy." },
+{ cat:"Restaurant",  es:"Este plato va bien cocido.", en:"This dish is well done." },
+{ cat:"Restaurant",  es:"Este plato va término medio.", en:"This dish is medium." },
+{ cat:"Restaurant",  es:"Este plato va poco cocido.", en:"This dish is rare." },
+{ cat:"Restaurant", es:"Agrega una salsa extra.", en:"Add extra sauce." },
+{ cat:"Restaurant",  es:"Quita este ingrediente.", en:"Remove this ingredient." },
+{ cat:"Restaurant",  es:"Cambia este acompañamiento.", en:"Change this side." },
+{ cat:"Restaurant",  es:"Voy a llevar la comida.", en:"I’m going to run the food." },
+{ cat:"Restaurant",  es:"La mesa pidió la cuenta.", en:"The table asked for the check." },
+{ cat:"Restaurant",  es:"Voy a traer la cuenta.", en:"I’ll bring the check." },
+{ cat:"Restaurant",  es:"El cliente pagó en efectivo.", en:"The customer paid cash." },
+{ cat:"Restaurant",  es:"El cliente pagó con tarjeta.", en:"The customer paid by card." },
+{ cat:"Restaurant",  es:"Falta una propina.", en:"A tip is missing." },
+{ cat:"Restaurant",  es:"Esa mesa ya pagó.", en:"That table already paid." },
+{ cat:"Restaurant",  es:"Esa mesa se fue.", en:"That table left." },
+{ cat:"Restaurant", es:"Voy a resetear la mesa.", en:"I’m going to reset the table." },
+{ cat:"Restaurant",  es:"Voy a cerrar esta cuenta.", en:"I’m going to close this check." },
+{ cat:"Restaurant",  es:"Necesitamos limpiar la cocina.", en:"We need to clean the kitchen." },
+{ cat:"Restaurant",  es:"Hay que lavar los platos.", en:"The dishes need to be washed." },
+{ cat:"Restaurant",  es:"Saca la basura.", en:"Take out the trash." },
+{ cat:"Restaurant",  es:"Limpia el piso.", en:"Clean the floor." },
+{ cat:"Restaurant",  es:"Apaga los equipos.", en:"Turn off the equipment." },
+{ cat:"Restaurant", es:"Guarda la comida sobrante.", en:"Store the leftover food." },
+{ cat:"Restaurant",  es:"Cierra la cocina.", en:"Close the kitchen." },
+{ cat:"Restaurant",  es:"Estamos cerrando.", en:"We are closing." },
+{ cat:"Restaurant",  es:"Mañana abrimos temprano.", en:"We open early tomorrow." },
+{ cat:"Restaurant",  es:"Buen trabajo hoy.", en:"Good job today." },
+{cat:"Cleaning", es:"Voy a limpiar aquí.", en:"I’m going to clean here."},
+{cat:"Cleaning", es:"Voy a trapear el piso.", en:"I’m going to mop the floor."},
+{cat:"Cleaning", es:"Voy a barrer.", en:"I’m going to sweep."},
+{cat:"Cleaning", es:"Necesito más químicos.", en:"I need more cleaning supplies."},
+{cat:"Cleaning", es:"Este baño ya está limpio.", en:"This bathroom is already clean."},
+{cat:"Cleaning", es:"Voy a limpiar el baño.", en:"I’m going to clean the bathroom."},
+{cat:"Cleaning", es:"Falta papel higiénico.", en:"We are out of toilet paper."},
+{cat:"Cleaning", es:"Faltan toallas de papel.", en:"We are out of paper towels."},
+{cat:"Cleaning", es:"Voy a sacar la basura.", en:"I’m going to take out the trash."},
+{cat:"Cleaning", es:"El piso está mojado.", en:"The floor is wet."},
+{cat:"Cleaning", es:"Hay una mancha difícil.", en:"There is a tough stain."},
+{cat:"Cleaning", es:"Necesito guantes.", en:"I need gloves."},
+{cat:"Cleaning", es:"Necesito una bolsa nueva.", en:"I need a new bag."},
+{cat:"Cleaning", es:"Voy a cambiar la bolsa.", en:"I’m going to change the bag."},
+{cat:"Cleaning", es:"Voy a desinfectar.", en:"I’m going to disinfect."},
+{cat:"Cleaning", es:"Esto necesita más limpieza.", en:"This needs more cleaning."},
+{cat:"Cleaning", es:"Voy a limpiar el vidrio.", en:"I’m going to clean the glass."},
+{cat:"Cleaning", es:"Voy a limpiar las mesas.", en:"I’m going to clean the tables."},
+{cat:"Cleaning", es:"El área está lista.", en:"The area is ready."},
+{cat:"Cleaning", es:"Todavía no he terminado.", en:"I’m not finished yet."},
+{cat:"Cleaning", es:"Necesito una escoba.", en:"I need a broom."},
+{cat:"Cleaning", es:"Necesito un trapeador.", en:"I need a mop."},
+{cat:"Cleaning", es:"Necesito un cubo.", en:"I need a bucket."},
+{cat:"Cleaning", es:"El producto se terminó.", en:"The product ran out."},
+{cat:"Cleaning", es:"Voy a limpiar la cocina.", en:"I’m going to clean the kitchen."},
+{cat:"Cleaning", es:"Voy a limpiar esta área.", en:"I’m going to clean this area."},
+{cat:"Cleaning", es:"Necesito más tiempo.", en:"I need more time."},
+{cat:"Cleaning", es:"Esta área está sucia.", en:"This area is dirty."},
+{cat:"Cleaning", es:"Voy a limpiar ahora.", en:"I’m going to clean now."},
+{cat:"Cleaning", es:"Esto ya está limpio.", en:"This is already clean."},
+{cat:"Cleaning", es:"Hay mal olor.", en:"There is a bad smell."},
+{cat:"Cleaning", es:"Voy a usar desinfectante.", en:"I’m going to use disinfectant."},
+{cat:"Cleaning", es:"Necesito instrucciones.", en:"I need instructions."},
+{cat:"Cleaning", es:"Esto no es seguro.", en:"This is not safe."},
+{cat:"Cleaning", es:"Hay un derrame.", en:"There is a spill."},
+{cat:"Cleaning", es:"Voy a reportar esto.", en:"I’m going to report this."},
+{cat:"Cleaning", es:"Terminé por aquí.", en:"I’m done here."},
+{cat:"Cleaning", es:"Voy a la siguiente área.", en:"I’m going to the next area."},
+{cat:"Cleaning", es:"Gracias.", en:"Thank you."},
+{cat:"Cleaning", es:"Buen día.", en:"Have a good day."},
+ {cat:"Cleaning", es:"Voy a trapear el piso.", en:"I'm going to mop the floor."},
+ { cat:"Cleaning",  es:"¿Qué área me toca limpiar hoy?", en:"Which area am I assigned to clean today?" },
+{ cat:"Cleaning",  es:"Voy a empezar por aquí.", en:"I will start here." },
+{ cat:"Cleaning",  es:"Esta área ya está limpia.", en:"This area is already clean." },
+{ cat:"Cleaning",  es:"Esta área necesita más limpieza.", en:"This area needs more cleaning." },
+{ cat:"Cleaning",  es:"Voy a limpiar esto primero.", en:"I will clean this first." },
+{ cat:"Cleaning",  es:"Voy a limpiar después.", en:"I will clean later." },
+{ cat:"Cleaning",  es:"¿Puedo limpiar aquí ahora?", en:"Can I clean here now?" },
+{ cat:"Cleaning",  es:"Necesito acceso a esta área.", en:"I need access to this area." },
+{ cat:"Cleaning",  es:"No puedo limpiar aquí todavía.", en:"I cannot clean here yet." },
+{ cat:"Cleaning",  es:"Avísame cuando esté libre.", en:"Let me know when it’s free." },
+{ cat:"Cleaning",  es:"Necesito más tiempo para terminar.", en:"I need more time to finish." },
+{ cat:"Cleaning",  es:"Ya terminé esta sección.", en:"I finished this section." },
+{ cat:"Cleaning",  es:"Todavía no he terminado.", en:"I’m not finished yet." },
+{ cat:"Cleaning",  es:"Falta poco para terminar.", en:"I’m almost done." },
+{ cat:"Cleaning",  es:"Voy a revisar otra vez.", en:"I will check again." },
+{ cat:"Cleaning",  es:"Eso ya fue limpiado.", en:"That has already been cleaned." },
+{ cat:"Cleaning",  es:"Eso aún está sucio.", en:"That is still dirty." },
+{ cat:"Cleaning",  es:"Hay que limpiar mejor aquí.", en:"This needs better cleaning." },
+{ cat:"Cleaning",  es:"Esto necesita desinfección.", en:"This needs disinfection." },
+{ cat:"Cleaning",  es:"Esto necesita una limpieza profunda.", en:"This needs deep cleaning." },
+{ cat:"Cleaning",  es:"Necesito más productos de limpieza.", en:"I need more cleaning supplies." },
+{ cat:"Cleaning",  es:"Se acabó el desinfectante.", en:"We ran out of disinfectant." },
+{ cat:"Cleaning",  es:"Necesito más bolsas de basura.", en:"I need more trash bags." },
+{ cat:"Cleaning",  es:"Faltan guantes.", en:"Gloves are missing." },
+{ cat:"Cleaning",  es:"Necesito un trapeador.", en:"I need a mop." },
+{ cat:"Cleaning",  es:"Necesito una escoba.", en:"I need a broom." },
+{ cat:"Cleaning",  es:"Necesito un recogedor.", en:"I need a dustpan." },
+{ cat:"Cleaning",  es:"Necesito toallas de papel.", en:"I need paper towels." },
+{ cat:"Cleaning",  es:"El químico está diluido.", en:"The chemical is diluted." },
+{ cat:"Cleaning",  es:"Este producto es muy fuerte.", en:"This product is too strong." },
+{ cat:"Cleaning",  es:"Hay un derrame aquí.", en:"There is a spill here." },
+{ cat:"Cleaning",  es:"Eso es peligroso.", en:"That is dangerous." },
+{ cat:"Cleaning",  es:"El piso está mojado.", en:"The floor is wet." },
+{ cat:"Cleaning",  es:"Voy a poner el letrero.", en:"I will put the sign up." },
+{ cat:"Cleaning",  es:"Cuidado, piso mojado.", en:"Caution, wet floor." },
+{ cat:"Cleaning",  es:"No pases por aquí.", en:"Do not walk here." },
+{ cat:"Cleaning",  es:"Esto necesita secarse.", en:"This needs to dry." },
+{ cat:"Cleaning",  es:"Ya está seco.", en:"It is dry now." },
+{ cat:"Cleaning",  es:"Ten cuidado al pasar.", en:"Be careful when walking by." },
+{ cat:"Cleaning",  es:"Voy a bloquear esta área.", en:"I will block this area." },
+{ cat:"Cleaning",  es:"Voy a vaciar los zafacones.", en:"I will empty the trash cans." },
+{ cat:"Cleaning",  es:"La basura ya fue sacada.", en:"The trash has already been taken out." },
+{ cat:"Cleaning",  es:"Este zafacón está lleno.", en:"This trash can is full." },
+{ cat:"Cleaning",  es:"Este zafacón está vacío.", en:"This trash can is empty." },
+{ cat:"Cleaning",  es:"Necesito cambiar la bolsa.", en:"I need to change the bag." },
+{ cat:"Cleaning",  es:"Voy a limpiar el baño.", en:"I will clean the restroom." },
+{ cat:"Cleaning",  es:"El baño necesita atención.", en:"The restroom needs attention." },
+{ cat:"Cleaning",  es:"Falta jabón.", en:"Soap is missing." },
+{ cat:"Cleaning",  es:"Falta papel higiénico.", en:"Toilet paper is missing." },
+{ cat:"Cleaning",  es:"Voy a rellenar los dispensadores.", en:"I will refill the dispensers." },
+{ cat:"Cleaning",  es:"Ya revisé todas las áreas.", en:"I checked all the areas." },
+{ cat:"Cleaning",  es:"Todo quedó limpio.", en:"Everything is clean." },
+{ cat:"Cleaning",  es:"Eso no estaba en la lista.", en:"That was not on the list." },
+{ cat:"Cleaning",  es:"Voy a reportar este problema.", en:"I will report this issue." },
+{ cat:"Cleaning",  es:"Necesito instrucciones.", en:"I need instructions." },
+{ cat:"Cleaning", es:"¿Algo más que limpiar?", en:"Is there anything else to clean?" },
+{ cat:"Cleaning",  es:"Eso no es mi área.", en:"That is not my area." },
+{ cat:"Cleaning",  es:"Voy a ayudar en otra área.", en:"I will help in another area." },
+{ cat:"Cleaning",  es:"Ya terminé por hoy.", en:"I’m done for today." },
+{ cat:"Cleaning",  es:"Buen trabajo hoy.", en:"Good job today." },
+{cat:"Construction", es:"Necesito una escalera.", en:"I need a ladder."},
+{cat:"Construction", es:"Necesito un martillo.", en:"I need a hammer."},
+{cat:"Construction", es:"Necesito un taladro.", en:"I need a drill."},
+{cat:"Construction", es:"Necesito más materiales.", en:"I need more materials."},
+{cat:"Construction", es:"Esto no está nivelado.", en:"This is not level."},
+{cat:"Construction", es:"Mide aquí.", en:"Measure here."},
+{cat:"Construction", es:"Corta aquí.", en:"Cut here."},
+{cat:"Construction", es:"Ten cuidado.", en:"Be careful."},
+{cat:"Construction", es:"Usa protección.", en:"Use protection."},
+{cat:"Construction", es:"Necesito guantes.", en:"I need gloves."},
+{cat:"Construction", es:"Necesito casco.", en:"I need a hard hat."},
+{cat:"Construction", es:"La herramienta no funciona.", en:"The tool is not working."},
+{cat:"Construction", es:"Falta una pieza.", en:"One part is missing."},
+{cat:"Construction", es:"Esto es peligroso.", en:"This is dangerous."},
+{cat:"Construction", es:"Apaga la corriente.", en:"Turn off the power."},
+{cat:"Construction", es:"Prende la corriente.", en:"Turn on the power."},
+{cat:"Construction", es:"Necesito ayuda.", en:"I need help."},
+{cat:"Construction", es:"Sujeta esto.", en:"Hold this."},
+{cat:"Construction", es:"Pásame eso.", en:"Pass me that."},
+{cat:"Construction", es:"Esto está listo.", en:"This is ready."},
+{cat:"Construction", es:"Voy a mezclar cemento.", en:"I’m going to mix cement."},
+{cat:"Construction", es:"Voy a soldar.", en:"I’m going to weld."},
+{cat:"Construction", es:"Voy a medir.", en:"I’m going to measure."},
+{cat:"Construction", es:"Voy a cortar.", en:"I’m going to cut."},
+{cat:"Construction", es:"Voy a instalar esto.", en:"I’m going to install this."},
+{cat:"Construction", es:"Necesito tornillos.", en:"I need screws."},
+{cat:"Construction", es:"Necesito clavos.", en:"I need nails."},
+{cat:"Construction", es:"Esto pesa mucho.", en:"This is very heavy."},
+{cat:"Construction", es:"Ten cuidado con eso.", en:"Be careful with that."},
+{cat:"Construction", es:"Esto no es seguro.", en:"This is not safe."},
+{cat:"Construction", es:"Voy a asegurar esto.", en:"I’m going to secure this."},
+{cat:"Construction", es:"Necesito una llave.", en:"I need a wrench."},
+{cat:"Construction", es:"Necesito una sierra.", en:"I need a saw."},
+{cat:"Construction", es:"Revisa esto.", en:"Check this."},
+{cat:"Construction", es:"Esto está mal.", en:"This is wrong."},
+{cat:"Construction", es:"Esto está bien.", en:"This is correct."},
+{cat:"Construction", es:"Hay que arreglar esto.", en:"This needs to be fixed."},
+{cat:"Construction", es:"Terminé por hoy.", en:"I’m done for today."},
+{cat:"Construction", es:"Vamos a continuar mañana.", en:"We’ll continue tomorrow."},
+{cat:"Construction", es:"Buen trabajo.", en:"Good job."},
+{cat:"Construction", es:"Necesito una escalera.", en:"I need a ladder."},
+{ cat:"Construction",  es:"Este plano no está actualizado.", en:"This blueprint is not updated." },
+{ cat:"Construction",  es:"Necesitamos revisar las medidas.", en:"We need to check the measurements." },
+{ cat:"Construction",  es:"Esta pared no está nivelada.", en:"This wall is not level." },
+{ cat:"Construction",  es:"El material llegó incompleto.", en:"The material arrived incomplete." },
+{ cat:"Construction", es:"Falta concreto aquí.", en:"Concrete is missing here." },
+{ cat:"Construction",  es:"Esto necesita más soporte.", en:"This needs more support." },
+{ cat:"Construction",  es:"El andamio no está seguro.", en:"The scaffold is not safe." },
+{ cat:"Construction",  es:"Hay que reforzar esta zona.", en:"This area needs reinforcement." },
+{ cat:"Construction",  es:"Este cable está suelto.", en:"This cable is loose." },
+{ cat:"Construction",  es:"Corta la electricidad primero.", en:"Cut the power first." },
+{ cat:"Construction",  es:"Esta herramienta no es la correcta.", en:"This is not the right tool." },
+{ cat:"Construction", es:"Necesitamos otra broca.", en:"We need another drill bit." },
+{ cat:"Construction",  es:"La sierra no corta bien.", en:"The saw is not cutting well." },
+{ cat:"Construction",  es:"El martillo está dañado.", en:"The hammer is damaged." },
+{ cat:"Construction",  es:"Falta tornillería.", en:"Screws are missing." },
+{ cat:"Construction",  es:"Pásame la cinta métrica.", en:"Pass me the measuring tape." },
+{ cat:"Construction",  es:"Necesito el nivel.", en:"I need the level." },
+{ cat:"Construction",  es:"Esta pieza no encaja.", en:"This piece does not fit." },
+{ cat:"Construction",  es:"Hay que cortar esto.", en:"This needs to be cut." },
+{ cat:"Construction",  es:"Mide otra vez, por favor.", en:"Measure it again, please." },
+{ cat:"Construction",  es:"Esto va en esta dirección.", en:"This goes in this direction." },
+{ cat:"Construction",  es:"Esa orientación está mal.", en:"That orientation is wrong." },
+{ cat:"Construction",  es:"Este lado va hacia afuera.", en:"This side goes outward." },
+{ cat:"Construction",  es:"Ese lado va hacia adentro.", en:"That side goes inward." },
+{ cat:"Construction",  es:"Alinea bien esta parte.", en:"Align this part properly." },
+{ cat:"Construction",  es:"No está centrado.", en:"It is not centered." },
+{ cat:"Construction",  es:"Eso está torcido.", en:"That is crooked." },
+{ cat:"Construction",  es:"Aprieta más ese tornillo.", en:"Tighten that screw more." },
+{ cat:"Construction",  es:"No lo aprietes demasiado.", en:"Do not overtighten it." },
+{ cat:"Construction",  es:"Déjalo así por ahora.", en:"Leave it like that for now." },
+{ cat:"Construction",  es:"Este piso está resbaloso.", en:"This floor is slippery." },
+{ cat:"Construction",  es:"Ten cuidado al subir.", en:"Be careful when going up." },
+{ cat:"Construction",  es:"Usa protección ocular.", en:"Use eye protection." },
+{ cat:"Construction",  es:"Necesitamos señalización aquí.", en:"We need signage here." },
+{ cat:"Construction",  es:"Bloquea esta área.", en:"Block off this area." },
+{ cat:"Construction",  es:"No pases por ahí.", en:"Do not go through there." },
+{ cat:"Construction",  es:"Eso es peligroso.", en:"That is dangerous." },
+{ cat:"Construction",  es:"Hay riesgo de caída.", en:"There is a fall hazard." },
+{ cat:"Construction", es:"Usa el arnés.", en:"Use the harness." },  
+ { cat:"Construction",  es:"Asegura bien eso.", en:"Secure that properly." },
+{ cat:"Construction",  es:"El supervisor viene en camino.", en:"The supervisor is on the way." },
+{ cat:"Construction",  es:"El inspector llegará hoy.", en:"The inspector will arrive today." },
+{ cat:"Construction",  es:"Esto no cumple el código.", en:"This does not meet the code." },
+{ cat:"Construction",  es:"Hay que rehacer esta parte.", en:"This part needs to be redone." },
+{ cat:"Construction",  es:"Eso no pasó la inspección.", en:"That did not pass inspection." },
+{ cat:"Construction",  es:"Necesitamos permiso para eso.", en:"We need a permit for that." },
+{ cat:"Construction",  es:"El trabajo se retrasó.", en:"The work is delayed." },
+{ cat:"Construction",  es:"Vamos atrasados hoy.", en:"We are behind schedule today." },
+{ cat:"Construction",  es:"Hay que acelerar el ritmo.", en:"We need to speed things up." },
+{ cat:"Construction",  es:"Terminamos esta sección hoy.", en:"We will finish this section today." },
+{ cat:"Construction", es:"Limpia el área antes de irnos.", en:"Clean the v area before leaving." },
+{ cat:"Construction",  es:"Recoge las herramientas.", en:"Pick up the tools." },
+{ cat:"Construction",  es:"Apaga las máquinas.", en:"Turn off the machines." },
+{ cat:"Construction",  es:"Cierra bien el sitio.", en:"Secure the site properly." },
+{ cat:"Construction",  es:"Mañana continuamos aquí.", en:"We continue here tomorrow." },
+{ cat:"Construction",  es:"Ese trabajo quedó bien hecho.", en:"That job was well done." },
+{ cat:"Construction",  es:"Eso necesita un retoque.", en:"That needs a touch-up." },
+{ cat:"Construction",  es:"Revisa ese detalle.", en:"Check that detail." },
+{ cat:"Construction",  es:"Todo quedó según el plano.", en:"Everything matches the blueprint." },
+{ cat:"Construction",  es:"La estructura ya está lista.", en:"The structure is ready." },
+{cat:"General",  es:"¿Puedes repetir más despacio?", en:"Can you repeat that slower?"}
+ ];     
+
+let current = PHRASES[0];
+   
+    const txtEn   = document.getElementById("txtEn");
+    const txtEs   = document.getElementById("txtEs");
+    const btnSpeak = document.getElementById("btnSpeak");
+    const btnPractice = document.getElementById("btnPractice");
+    const btnNext = document.getElementById("btnNext");
+    const btnPrev = document.getElementById("btnPrev");   
+    const btnFav = document.getElementById("btnFav");
+    
+
+
+// ===== BUSCADOR INTELIGENTE =====
+const searchBox = document.getElementById("searchBox");
+const searchResults = document.getElementById("searchResults");
+
+function normStr(s){
+  return (s || "")
+    .toString()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")   // quita acentos
+    .replace(/[^a-z0-9\s]/g, " ")      // limpia signos
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getPool(){
+  // si estás en "All" busca en todo, si no -> por categoría seleccionada
+  const cat = (typeof activeCat !== "undefined" ? activeCat : "All");
+  if (!cat || cat === "All") return PHRASES;
+  return PHRASES.filter(p => (p.cat || "").toLowerCase() === cat.toLowerCase());
+}
+
+function rankPhrase(p, tokens){
+  const en = normStr(p.en);
+  const es = normStr(p.es);
+  let score = 0;
+
+  for (const t of tokens){
+    const inEn = en.includes(t);
+    const inEs = es.includes(t);
+    if (inEn) score += 4;
+    if (inEs) score += 3;
+
+    // bonus si empieza por esa palabra
+    if (en.startsWith(t)) score += 2;
+    if (es.startsWith(t)) score += 1;
+
+    // si no aparece en ninguno, penaliza fuerte
+    if (!inEn && !inEs) score -= 10;
+  }
+  return score;
+}
+
+function renderResults(list){
+  searchResults.innerHTML = "";
+  if (!list.length){
+    searchResults.classList.remove("show");
+    return;
+  }
+
+  for (const p of list){
+    const div = document.createElement("div");
+    div.className = "searchItem";
+    div.innerHTML = `
+      <div class="en">${p.en || ""}</div>
+      <div class="es">${p.es || ""}</div>
+    `;
+    div.onclick = () => {
+      // poner esa frase en pantalla
+      current = p;
+      setPhrase(current);
+      if (typeof refreshFavUI === "function") refreshFavUI();
+
+      // ajustar idx dentro de la lista visible para Next/Prev
+      const pool = phrasesOfCat(activeCat);
+      const found = pool.findIndex(x => phraseId(x) === phraseId(p));
+      if (found >= 0) idx = found;
+
+      searchResults.classList.remove("show");
+      searchBox.blur();
+    };
+    searchResults.appendChild(div);
+  }
+
+  searchResults.classList.add("show");
+}
+
+let searchTimer = null;
+searchBox.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    const q = normStr(searchBox.value);
+    if (!q){
+      searchResults.classList.remove("show");
+      searchResults.innerHTML = "";
+      return;
+    }
+
+    const tokens = q.split(" ").filter(Boolean);
+    const pool = getPool();
+
+    // filtra solo las que contienen TODOS los tokens en en o es
+    const hits = pool
+      .map(p => ({ p, s: rankPhrase(p, tokens) }))
+      .filter(x => x.s > -10) // descarta las que fallan muchos tokens
+      .sort((a,b) => b.s - a.s)
+      .slice(0, 8)
+      .map(x => x.p);
+
+    renderResults(hits);
+  }, 120); // debounce
+});
+
+// Enter: escoger la primera sugerencia
+searchBox.addEventListener("keydown", (e) => {
+  if (e.key === "Enter"){
+    const first = searchResults.querySelector(".searchItem");
+    if (first) first.click();
+  }
+  if (e.key === "Escape"){
+    searchResults.classList.remove("show");
+    searchBox.value = "";
+  }
+});
+
+// click fuera: cerrar
+document.addEventListener("click", (e) => {
+  if (!searchResults.contains(e.target) && e.target !== searchBox){
+    searchResults.classList.remove("show");
+  }
+});
+
+// cuando cambias categoría: limpiar buscador
+if (typeof selCat !== "undefined" && selCat){
+  const oldOnChange = selCat.onchange;
+  selCat.onchange = (ev) => {
+    if (oldOnChange) oldOnChange(ev);
+    searchBox.value = "";
+    searchResults.classList.remove("show");
+    searchResults.innerHTML = "";
+  };
+}
+
+const FAV_KEY = "favPhrases_v1";
+
+function loadFavIds(){
+  return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+}
+
+function favPhrases(){
+  const ids = new Set(loadFavIds());
+  return PHRASES.filter(p => ids.has(phraseId(p)));
+}
+
+function refreshFavUI(){
+  // si current está en favoritos -> pone amarillo
+  const favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+  const id = phraseId(current);
+  btnFav.classList.toggle("isFav", favs.includes(id));
+}
+
+btnFav.onclick = () => {
+  const favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+  const id = phraseId(current);
+
+  const i = favs.indexOf(id);
+  if (i >= 0) favs.splice(i, 1);   // quitar
+  else favs.push(id);              // agregar
+
+  localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+  refreshFavUI();
+};
+
+    function setPhrase(p){
+  if (!p) return;   // ⛑️ protección clave
+
+  current = p;
+  txtEn.innerHTML = (p.en || "").replace(/\n/g,"<br/>");
+  txtEs.textContent = p.es || "";
+
+  refreshFavUI();
+}
+     
+
+// ====== NAVEGAR "SIGUIENTE" (sin mezclar categorías) ======
+let activeCat = (current && current.cat) ? current.cat : (PHRASES[0]?.cat || "General");
+
+function phrasesOfCat(cat){
+  if((cat || "").toUpperCase() === "FAVS"){
+    return favPhrases();
+  }
+  if((cat || "").toLowerCase() === "all"){
+    return PHRASES;
+  }
+  return PHRASES.filter(x => (x.cat || "").toLowerCase() === (cat || "").toLowerCase());
+}
+
+setPhrase(current);
+let idx = 0;
+let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+btnNext.onclick = () => {
+  const list = phrasesOfCat(activeCat);
+  if(!list.length) return;
+
+  idx = (idx + 1) % list.length;
+  setPhrase(list[idx]);
+};
+  btnPrev.onclick = () => {
+  const list = phrasesOfCat(activeCat);
+  if (!list.length) return;
+
+  idx = (idx - 1 + list.length) % list.length;
+  setPhrase(list[idx]);
+};
+
+selCat.onchange = () => {
+  activeCat = selCat.value;
+  idx = 0;
+
+  const list = phrasesOfCat(activeCat);
+
+  if (!list.length) {
+    current = null;
+    txtEn.textContent = "No hay frases en esta categoría";
+    txtEs.textContent = "";
+    refreshFavUI();
+    return;
+  }
+
+  current = list[0];
+  setPhrase(current);
+  refreshFavUI();
+};
+
+function phraseId(p){
+  if (!p) return null;
+  return (p.cat + "|" + p.en + "|" + p.es);
+}
+
+
+function loadFavs(){
+  try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); }
+  catch(e){ return []; }
+}
+
+function saveFavs(list){
+  localStorage.setItem(FAV_KEY, JSON.stringify(list));
+}
+
+function isFav(p){
+  const id = phraseId(p);
+  return loadFavs().includes(id);
+}
+
+function setFavUI(){
+  if(!btnFav) return;
+  btnFav.textContent = isFav(current) ? "★" : "☆";
+  btnFav.title = isFav(current) ? "Quitar de favoritos" : "Agregar a favoritos";
+}
+
+  
+// ====== PRACTICE: LÍMITE 10 USOS / DÍA ======
+const PRACTICE_LIMIT = 10;
+const PRACTICE_KEY = "practice_uses_v1";
+
+function getTodayKey(){
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+
+function getPracticeState(){
+  const raw = localStorage.getItem(PRACTICE_KEY);
+  let st = { day: getTodayKey(), used: 0 };
+  try{
+    if(raw) st = JSON.parse(raw);
+  }catch(e){}
+
+  // si cambió el día, resetea
+  const today = getTodayKey();
+  if(!st.day || st.day !== today){
+    st = { day: today, used: 0 };
+    localStorage.setItem(PRACTICE_KEY, JSON.stringify(st));
+  }
+  return st;
+}
+
+function incPracticeUse(){
+  const st = getPracticeState();
+  st.used = (st.used || 0) + 1;
+  localStorage.setItem(PRACTICE_KEY, JSON.stringify(st));
+  return st.used;
+}
+
+function canUsePractice(){
+  const st = getPracticeState();
+  return (st.used || 0) < PRACTICE_LIMIT;
+}
+
+function showPaywall(){
+  alert("🎤 Practice: llegaste al límite de 10 usos hoy.\n\nPara usarlo ilimitado necesitas la versión Pro ");
+}
+
+  // ====== SPEAK (voz) ======
+    function speak(text){
+      if(!text) return;
+      try{
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        speechSynthesis.speak(u);
+      } catch(e){}
+    }
+
+    btnSpeak.onclick = () => speak(current.en);
+
+    // ====== PRACTICE (placeholder) ======
+    // Aquí después conectamos tu reconocimiento de voz real.
+    
+  btnPractice.onclick = () => {
+  if (!current || !current.en) return;
+
+  if (!canUsePractice()) {
+    showPaywall();
+    return;
+  }
+
+  incPracticeUse();
+  refreshPracticeBtn();
+
+  // ✅ ahora sí: micrófono real
+  startPracticeListening();
+};
+  
+function refreshPracticeBtn(){
+  const st = getPracticeState();
+  const left = Math.max(0, PRACTICE_LIMIT - (st.used || 0));
+  btnPractice.textContent = `Practice (${left}/${PRACTICE_LIMIT})`;
+}
+
+    btnFav.onclick = () => {
+  if (!current) return;
+
+  const id = phraseId(current);
+  if (!id) return;
+
+  const favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+
+  const i = favs.indexOf(id);
+  if (i >= 0) {
+    favs.splice(i, 1); // quitar
+  } else {
+    favs.push(id); // agregar
+  }
+
+  localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+  refreshFavUI();
+};
+// ===== Practice Modal refs =====
+const practiceModal = document.getElementById("practiceModal");
+const modalClose    = document.getElementById("modalClose");
+const modalOk       = document.getElementById("modalOk");
+const modalRetry    = document.getElementById("modalRetry");
+const modalPhrase   = document.getElementById("modalPhrase");
+const modalHeard    = document.getElementById("modalHeard");
+const modalHint     = document.getElementById("modalHint");
+
+function openPracticeModal(phraseText){
+  modalPhrase.textContent = phraseText || "";
+  modalHeard.textContent = "Escuchando…";
+  modalHeard.classList.add("muted");
+  modalHint.textContent = "Habla claro y completo. (solo EN)";
+  practiceModal.classList.add("show");
+  practiceModal.setAttribute("aria-hidden","false");
+}
+
+function closePracticeModal(){
+  practiceModal.classList.remove("show");
+  practiceModal.setAttribute("aria-hidden","true");
+}
+
+// cerrar modal
+modalClose.onclick = closePracticeModal;
+modalOk.onclick = closePracticeModal;
+practiceModal.addEventListener("click", (e)=>{ if(e.target === practiceModal) closePracticeModal(); });
+
+// ===== SpeechRecognition (micrófono) =====
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null;
+
+function startPracticeListening(){
+  if (!current || !current.en) return;
+
+  // abre modal bonito
+  openPracticeModal(current.en);
+
+  if (!SpeechRecognition){
+    modalHeard.textContent = "Tu navegador no soporta SpeechRecognition (usa Chrome/Edge).";
+    modalHeard.classList.remove("muted");
+    return;
+  }
+
+  // (Re)crear recognizer
+  if (recog) {
+    try { recog.stop(); } catch(e){}
+    recog = null;
+  }
+
+  recog = new SpeechRecognition();
+  recog.lang = "en-US";
+  recog.interimResults = false;
+  recog.maxAlternatives = 1;
+
+  recog.onresult = (event) => {
+    const text = event.results?.[0]?.[0]?.transcript || "";
+    modalHeard.textContent = text ? text : "(No se entendió)";
+    modalHeard.classList.remove("muted");
+    modalHint.textContent = "✅ Capturado. Compáralo con la frase.";
+  };
+
+  recog.onerror = (event) => {
+    modalHeard.textContent = "Error de micrófono: " + (event.error || "unknown");
+    modalHeard.classList.remove("muted");
+    modalHint.textContent = "Revisa permisos del micrófono (🔒 en la barra).";
+  };
+
+  recog.onend = () => {
+    // si no dijo nada
+    if (modalHeard.textContent === "Escuchando…"){
+      modalHeard.textContent = "(No se detectó voz)";
+      modalHeard.classList.remove("muted");
+      modalHint.textContent = "Toca Reintentar y habla más cerca del micrófono.";
+    }
+  };
+
+  // iniciar
+  try { recog.start(); } catch(e){}
+}
+
+modalRetry.onclick = () => {
+  // reiniciar escucha
+  startPracticeListening();
+};
+
+    // Inicial
+   setPhrase(current);
+ </script>
+</body>
+</html>
